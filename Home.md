@@ -2,7 +2,7 @@
 
 ### SD Card
 Use the JetPack 4.2.1 SD card image from [here](https://developer.nvidia.com/embedded/jetpack). Boot,
-and run initial setup.
+then run initial setup.
 
 ### Install Mate Desktop
 ```
@@ -33,4 +33,15 @@ which pkg-config
 # grab a coffee while running this: 
 pip3 install -U numpy grpcio absl-py py-cpuinfo psutil portpicker six mock requests gast h5py astor termcolor protobuf keras-applications keras-preprocessing wrapt google-pasta
 pip3 install --pre --no-cache-dir --extra-index-url https://developer.download.nvidia.com/compute/redist/jp/v42 tensorflow-gpu
+```
+
+### Install PyCuda
+Must be built from source. Download [here](https://pypi.org/project/pycuda/#files).
+
+Make sure `nvcc` is in your `PATH`. If it's not, add this to `~/.bashrc`: `export PATH=/usr/local/cuda/bin:${PATH}`, then open new terminal.
+
+Unpack PyCuda, enter dir.
+```
+python3 configure.py --cuda-root=/usr/local/cuda
+make
 ```
