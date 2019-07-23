@@ -48,6 +48,14 @@ sudo make install
 ```
 
 ### Run TensorRT Samples
+For some Python samples, the onnx module needs to be built:
+```
+sudo apt install cmake protobuf-compiler libprotobuf-dev
+pip3 install wget onnx
+```
+The yolov3_onnx sample needs Python 2, which means you'd need to build two versions of onnx,
+so we'll ignore this sample.
+
 Python sample:
 ```
 cp /usr/src/tensorrt ~/
@@ -56,4 +64,12 @@ mkdir models
 python3 model.py # trainings a model -- on the Nano! ;)
 /usr/lib/python3.6/dist-packages/uff/bin/convert_to_uff.py models/lenet5.pb
 python3 sample.py
+
 ```
+
+C++ sample:
+```
+cd ~/tensorrt/samples/sampleGoogleNet
+make
+cd ../../bin
+./sample_googlenet
