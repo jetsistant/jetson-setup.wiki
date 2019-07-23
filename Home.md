@@ -44,4 +44,16 @@ Unpack PyCuda, enter dir.
 ```
 python3 configure.py --cuda-root=/usr/local/cuda
 make
+sudo make install
+```
+
+### Run TensorRT Samples
+Python sample:
+```
+cp /usr/src/tensorrt ~/
+cd ~/tensorrt/samples/python/end_to_end_tensorflow_mnist
+mkdir models
+python3 model.py # trainings a model -- on the Nano! ;)
+/usr/lib/python3.6/dist-packages/uff/bin/convert_to_uff.py models/lenet5.pb
+python3 sample.py
 ```
