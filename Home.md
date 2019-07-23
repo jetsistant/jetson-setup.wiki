@@ -73,3 +73,12 @@ cd ~/tensorrt/samples/sampleGoogleNet
 make
 cd ../../bin
 ./sample_googlenet
+```
+
+### Set System Library Path
+
+Make sure locally built `*.so` files installed in `/usr/local/lib/` are found:
+```
+echo "/usr/local/lib" > sudo tee /etc/ld.so.conf.d/local.conf
+sudo ldconfig
+```
